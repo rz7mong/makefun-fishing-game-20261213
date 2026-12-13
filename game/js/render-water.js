@@ -98,6 +98,29 @@ function seaweed(ctx, x, y, s, t, phase) {
   }
 }
 
+// A background fish silhouette (body, forked tail, dorsal fin) so the
+// mid-water reads as inhabited even at contact-sheet scale.
+function ambientFish(ctx, x, y, len, dir, color) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(dir, 1);
+  ctx.fillStyle = color;
+  ctx.beginPath();   // tail
+  ctx.moveTo(-len * 0.42, 0);
+  ctx.lineTo(-len * 0.68, -len * 0.24);
+  ctx.quadraticCurveTo(-len * 0.56, 0, -len * 0.68, len * 0.24);
+  ctx.closePath(); ctx.fill();
+  ctx.beginPath();   // dorsal fin
+  ctx.moveTo(len * 0.12, -len * 0.13);
+  ctx.quadraticCurveTo(-len * 0.08, -len * 0.34, -len * 0.3, -len * 0.12);
+  ctx.quadraticCurveTo(-len * 0.08, -len * 0.2, len * 0.12, -len * 0.13);
+  ctx.closePath(); ctx.fill();
+  ctx.beginPath();   // body
+  ctx.ellipse(0, 0, len * 0.5, len * 0.17, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
 export function drawWaterAndSky(ctx, state) {
   const pal = paletteAt(state.minutes);
   const t = state.time;
@@ -180,12 +203,31 @@ export function drawWaterAndSky(ctx, state) {
       ctx.closePath(); ctx.fill(); ctx.stroke();
     }
   } else if (state.spot === 'reef') {
-    coralHead(ctx, 600, 712, 1.25, '#ff7b9c');
-    coralHead(ctx, 730, 718, 1.5, '#ff9f6e');
-    coralHead(ctx, 880, 710, 1.15, '#c084fc');
-    coralHead(ctx, 1010, 716, 1.35, '#ffd166');
-    seaweed(ctx, 520, 716, 1, t, 2);
-    seaweed(ctx, 960, 718, 0.85, t, 5);
+    // sandy reef floor the coral sits on
+    ctx.fillStyle = 'rgba(244,227,178,0.38)';
+    ctx.beginPath();
+    ctx.moveTo(340, H);
+    ctx.quadraticCurveTo(720, 648, RAIL_X, 676);
+    ctx.lineTo(RAIL_X, H);
+    ctx.closePath(); ctx.fill();
+    // background fish + bubbles fill the mid-water
+    ambientFish(ctx, 472, 498, 124, 1, 'rgba(13,74,99,0.40)');
+    ambientFish(ctx, 566, 554, 88, 1, 'rgba(13,74,99,0.30)');
+    ambientFish(ctx, 992, 522, 100, -1, 'rgba(13,74,99,0.34)');
+    ambientFish(ctx, 1062, 458, 70, -1, 'rgba(13,74,99,0.26)');
+    ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+    ctx.lineWidth = 2.5;
+    for (const [bx, by, br] of [[648, 470, 7], [662, 512, 5], [640, 548, 6],
+      [1046, 560, 6], [1060, 602, 8], [420, 578, 5], [434, 614, 7]]) {
+      ctx.beginPath(); ctx.arc(bx, by + Math.sin(t * 1.4 + bx) * 4, br, 0, Math.PI * 2); ctx.stroke();
+    }
+    coralHead(ctx, 455, 714, 1.9, '#ff7b9c');
+    coralHead(ctx, 620, 714, 1.7, '#ff9f6e');
+    coralHead(ctx, 760, 718, 2.0, '#ff7b9c');
+    coralHead(ctx, 900, 712, 1.6, '#c084fc');
+    coralHead(ctx, 1030, 716, 1.85, '#ffd166');
+    seaweed(ctx, 520, 716, 1.7, t, 2);
+    seaweed(ctx, 960, 718, 1.5, t, 5);
     // anemone puffs
     for (const [ax, ay, c] of [[665, 700, '#7be0d3'], [945, 696, '#ffb3c7']]) {
       ctx.fillStyle = c;

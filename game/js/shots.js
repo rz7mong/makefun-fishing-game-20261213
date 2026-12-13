@@ -61,7 +61,9 @@ export function stageShot(state, n) {
     state.tension = 0.62;                   // yellow zone
     state.progress = 0.58;
     state.fishMode = 'run';
-    state.stage = { jump: { id: 'sailfish', x: 800, y: 298, len: 440, dir: -1, angle: 0.45 } };
+    // Fish sits right and flatter so the taut line runs a long diagonal
+    // clear of the bill and the sun instead of merging with both.
+    state.stage = { jump: { id: 'sailfish', x: 835, y: 312, len: 425, dir: -1, angle: 0.38 } };
   } else if (n === 2) {
     // Dusk bite at the Deep Drop, closer framing, giant shadow below.
     state.minutes = 1120;                   // 18:40
@@ -74,12 +76,12 @@ export function stageShot(state, n) {
     state.log.push({ id: 'mackerel', weight: 1.2, value: 90 });
     state.log.push({ id: 'snapper', weight: 3.1, value: 280 });
     state.bobber = { x: 880, y: 356, sx: 0, sy: 0, tx: 880, ty: 356, t: 1, sunk: 1 };
-    state.shadowX = 838;
+    state.shadowX = 725;   // head reaches the bobber, tail trails left
     state.rings = [
       { x: 880, y: 368, t: 0.18, max: 150 },
       { x: 880, y: 368, t: 0.5, max: 110 },
     ];
-    state.stage = { anglerScale: 1.08, anglerX: 176, bobberR: 26, shadowLen: 390, shadowY: 512 };
+    state.stage = { anglerScale: 1.08, anglerX: 176, bobberR: 26, shadowLen: 430, shadowY: 502 };
   } else if (n === 3) {
     // Journal + shop, same day's numbers as the cover.
     state.minutes = 680;

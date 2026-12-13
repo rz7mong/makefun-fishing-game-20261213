@@ -121,7 +121,7 @@ export function drawFishBySpecies(ctx, sp, x, y, len, dir = 1, opts = {}) {
   ctx.translate(x, y);
   ctx.rotate(opts.angle || 0);
   ctx.scale(dir, 1);
-  const flat = opts.silhouette ? '#9aa7b1' : opts.shadow ? 'rgba(13,42,67,0.55)' : null;
+  const flat = opts.silhouette ? '#7e8c96' : opts.shadow ? 'rgba(10,38,64,0.72)' : null;
   const bodyCol = flat || sp.body;
   const finCol = flat || sp.fin;
   ctx.lineJoin = 'round';
@@ -131,7 +131,7 @@ export function drawFishBySpecies(ctx, sp, x, y, len, dir = 1, opts = {}) {
   }
   // dorsal fin / sail
   ctx.fillStyle = finCol;
-  ctx.strokeStyle = flat ? 'rgba(13,42,67,0.35)' : INK;
+  ctx.strokeStyle = opts.shadow ? 'rgba(8,30,52,0.85)' : flat ? 'rgba(13,42,67,0.35)' : INK;
   ctx.lineWidth = Math.max(2.5, len * 0.014);
   ctx.beginPath();
   if (sp.shape === 'sail') {

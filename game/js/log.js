@@ -77,7 +77,7 @@ export function drawJournal(ctx, state) {
     const cx = gx + (i % 4) * (cw + gap);
     const cy = gy + Math.floor(i / 4) * (ch + gap);
     const rec = state.journal[sp.id];
-    panel(ctx, cx, cy, cw, ch, rec ? '#ffffff' : '#e8e2cf', 14);
+    panel(ctx, cx, cy, cw, ch, rec ? '#ffffff' : '#ded5bd', 14);
     const rar = RARITY[sp.rarity];
     ctx.fillStyle = rec ? rar.color : '#b9b29a';
     ctx.beginPath(); ctx.roundRect(cx, cy, cw, 26, 12); ctx.fill();

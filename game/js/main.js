@@ -237,11 +237,11 @@ function drawScene() {
   // held-up legendary for the catch moment
   if (stage.held && state.phase === 'caught') {
     const h = stage.held;
-    drawFishBySpecies(ctx, byId(h.id), h.x, h.y, h.len, h.dir,
+    lineTarget = drawFishBySpecies(ctx, byId(h.id), h.x, h.y, h.len, h.dir,
       { angle: h.angle, glow: true });
     drawSplash(ctx, 400, SURFACE_Y + 12, 0.9, state.time);
   } else if (state.phase === 'caught' && state.card) {
-    drawFishBySpecies(ctx, state.card.sp, 468, 268, Math.min(300, fishLenFor(state.card)),
+    lineTarget = drawFishBySpecies(ctx, state.card.sp, 468, 268, Math.min(300, fishLenFor(state.card)),
       -1, { angle: 0.35 + Math.sin(state.time * 7) * 0.06, glow: state.card.sp.rarity === 'legendary' });
   }
 
@@ -262,7 +262,9 @@ function drawScene() {
   });
 
   if (lineTarget && state.phase !== 'idle' && state.phase !== 'charging') {
-    const tension = state.phase === 'reeling' ? state.tension : 0.12;
+    // Caught fish still hangs on a near-taut line from rod tip to mouth.
+    const tension = state.phase === 'reeling' ? state.tension
+      : state.phase === 'caught' ? 0.55 : 0.12;
     drawTautLine(ctx, tip.x, tip.y, lineTarget.x, lineTarget.y, tension, state.time);
   } else if (state.phase === 'idle' || state.phase === 'charging') {
     // lure dangling from the rod tip

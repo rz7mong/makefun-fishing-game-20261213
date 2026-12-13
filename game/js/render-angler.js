@@ -16,7 +16,7 @@ export function rodTipFor(state, grip, pose) {
   if (pose === 'charging') ang = -2.0 + state.power * 0.45;
   if (pose === 'reeling') ang = -0.55 + state.tension * 0.25;
   if (pose === 'waiting' || pose === 'bite') ang = -0.32;
-  if (pose === 'caught') ang = -0.45;
+  if (pose === 'caught') ang = -0.28;   // tip clear of the HUD, line drops to the fish
   const bend = pose === 'reeling' ? 0.25 + state.tension * 0.75 : pose === 'charging' ? state.power * 0.6 : 0.12;
   return {
     x: grip.x + Math.cos(ang) * len,
@@ -175,10 +175,10 @@ export function drawTautLine(ctx, x1, y1, x2, y2, tension, time = 0) {
   ctx.save();
   ctx.lineCap = 'round';
   ctx.strokeStyle = INK;
-  ctx.lineWidth = 9;
+  ctx.lineWidth = 12.5;
   ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo(mx + shiver, my, x2, y2); ctx.stroke();
   ctx.strokeStyle = core;
-  ctx.lineWidth = 5.5;
+  ctx.lineWidth = 7.5;
   ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo(mx + shiver, my, x2, y2); ctx.stroke();
   ctx.restore();
 }

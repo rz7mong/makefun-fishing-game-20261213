@@ -153,7 +153,7 @@ export function drawBiteMark(ctx, x, y, size = 110) {
 export function drawCatchCard(ctx, state) {
   const card = state.card;
   if (!card) return;
-  const w = 620, h = 168;
+  const w = 620, h = 188;   // extra row so the stamp never covers the coin value
   const x = (RAIL_X - w) / 2, y = H - h - 26;
   const rar = RARITY[card.sp.rarity];
   panel(ctx, x, y, w, h, '#fff8e2', 20);
@@ -170,11 +170,11 @@ export function drawCatchCard(ctx, state) {
   text(ctx, fmtCoins(card.value), x + 444, y + 132, 30, INK, 'left');
   if (card.isNew) {
     ctx.save();
-    ctx.translate(x + w - 122, y + 126);
-    ctx.rotate(-0.16);
+    ctx.translate(x + w - 122, y + 158);
+    ctx.rotate(-0.10);
     ctx.strokeStyle = CORAL;
     ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.roundRect(-104, -24, 208, 44, 10); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(-104, -20, 208, 40, 10); ctx.stroke();
     text(ctx, 'NEW SPECIES!', 0, 8, 25, CORAL, 'center');
     ctx.restore();
   }
