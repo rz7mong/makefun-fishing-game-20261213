@@ -11,7 +11,7 @@ const SHAPE = {
   torpedo: { h: 0.30, head: 0.50, tail: -0.38, tailLen: 0.16, dorsal: 0.09 },
   beak:    { h: 0.46, head: 0.46, tail: -0.34, tailLen: 0.18, dorsal: 0.14 },
   fork:    { h: 0.40, head: 0.46, tail: -0.32, tailLen: 0.24, dorsal: 0.13 },
-  sail:    { h: 0.23, head: 0.40, tail: -0.36, tailLen: 0.20, dorsal: 0.19 },
+  sail:    { h: 0.165, head: 0.42, tail: -0.38, tailLen: 0.23, dorsal: 0.31 },
   mahi:    { h: 0.40, head: 0.46, tail: -0.34, tailLen: 0.20, dorsal: 0.20 },
   koi:     { h: 0.34, head: 0.46, tail: -0.32, tailLen: 0.19, dorsal: 0.12 },
 };
@@ -39,6 +39,13 @@ function tailPath(ctx, sp, s, L) {
     ctx.quadraticCurveTo(tx - tl * 0.45, -H * 0.1, tx - tl * 0.5, 0);
     ctx.quadraticCurveTo(tx - tl * 0.45, H * 0.1, tx - tl, H * 0.78);
     ctx.quadraticCurveTo(tx - tl * 0.7, H * 0.55, tx + 4, H * 0.14);
+  } else if (sp.shape === 'sail') {
+    // Deeply forked crescent tail, taller than the slim body.
+    ctx.moveTo(tx + 4, -H * 0.14);
+    ctx.quadraticCurveTo(tx - tl * 0.65, -L * 0.16, tx - tl, -L * 0.2);
+    ctx.quadraticCurveTo(tx - tl * 0.5, -L * 0.03, tx - tl * 0.42, 0);
+    ctx.quadraticCurveTo(tx - tl * 0.5, L * 0.03, tx - tl, L * 0.2);
+    ctx.quadraticCurveTo(tx - tl * 0.65, L * 0.16, tx + 4, H * 0.14);
   } else if (sp.shape === 'koi') {
     ctx.moveTo(tx + 4, -H * 0.16);
     ctx.bezierCurveTo(tx - tl * 0.9, -H * 0.7, tx - tl * 1.05, -H * 0.2, tx - tl * 0.8, 0);
@@ -128,9 +135,11 @@ export function drawFishBySpecies(ctx, sp, x, y, len, dir = 1, opts = {}) {
   ctx.lineWidth = Math.max(2.5, len * 0.014);
   ctx.beginPath();
   if (sp.shape === 'sail') {
-    ctx.moveTo(len * 0.3, -H * 0.42);
-    ctx.quadraticCurveTo(len * 0.05, -H * 0.42 - s.dorsal * len, -len * 0.3, -H * 0.3);
-    ctx.quadraticCurveTo(-len * 0.02, -H * 0.52, len * 0.3, -H * 0.42);
+    // Tall triangular sail: steep front edge, long sloping top to the tail.
+    ctx.moveTo(len * 0.34, -H * 0.38);
+    ctx.quadraticCurveTo(len * 0.22, -H * 0.38 - s.dorsal * len, len * 0.02, -H * 0.38 - s.dorsal * len * 0.92);
+    ctx.quadraticCurveTo(-len * 0.18, -H * 0.38 - s.dorsal * len * 0.55, -len * 0.34, -H * 0.26);
+    ctx.quadraticCurveTo(-len * 0.02, -H * 0.5, len * 0.34, -H * 0.38);
   } else if (sp.shape === 'mahi') {
     ctx.moveTo(len * 0.38, -H * 0.4);
     ctx.quadraticCurveTo(len * 0.0, -H * 0.5 - s.dorsal * len * 0.7, -len * 0.32, -H * 0.28);
@@ -167,13 +176,16 @@ export function drawFishBySpecies(ctx, sp, x, y, len, dir = 1, opts = {}) {
     ctx.stroke();
     // species face details
     if (sp.shape === 'sail') {
-      // the bill
+      // Long tapered bill, filled so it reads at cover size.
+      ctx.fillStyle = sp.fin;
       ctx.strokeStyle = INK;
-      ctx.lineWidth = Math.max(3, len * 0.016);
+      ctx.lineWidth = Math.max(2.5, len * 0.011);
       ctx.beginPath();
-      ctx.moveTo(s.head * len - 2, -H * 0.05);
-      ctx.lineTo(s.head * len + len * 0.3, -H * 0.12);
-      ctx.stroke();
+      ctx.moveTo(s.head * len - len * 0.03, -H * 0.16);
+      ctx.lineTo(s.head * len + len * 0.44, -H * 0.2);
+      ctx.lineTo(s.head * len - len * 0.02, H * 0.08);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
     }
     if (sp.shape === 'beak') {
       ctx.fillStyle = '#f4f1de';
