@@ -174,6 +174,17 @@ export function drawFishBySpecies(ctx, sp, x, y, len, dir = 1, opts = {}) {
     ctx.beginPath();
     ctx.arc(len * 0.3, 0, H * 0.42, -1.1, 1.1);
     ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(len * 0.27, 0, H * 0.4, -1.0, 1.0);
+    ctx.stroke();
+    // pectoral fin rays
+    ctx.lineWidth = Math.max(1.8, len * 0.007);
+    for (const fy of [-0.04, 0.1, 0.24]) {
+      ctx.beginPath();
+      ctx.moveTo(len * 0.2, H * 0.14);
+      ctx.lineTo(len * 0.1, H * (0.14 + fy));
+      ctx.stroke();
+    }
     // species face details
     if (sp.shape === 'sail') {
       // Long tapered bill, filled so it reads at cover size.
@@ -206,13 +217,13 @@ export function drawFishBySpecies(ctx, sp, x, y, len, dir = 1, opts = {}) {
       }
     }
     // eye
-    const ex = len * 0.34, ey = -H * 0.16, er = Math.min(10, Math.max(3.5, len * 0.032));
+    const ex = len * 0.34, ey = -H * 0.16, er = Math.min(7.5, Math.max(3.5, len * 0.024));
     ctx.fillStyle = '#ffffff';
     ctx.strokeStyle = INK;
     ctx.lineWidth = Math.max(2, len * 0.009);
     ctx.beginPath(); ctx.arc(ex, ey, er, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.fillStyle = INK;
-    ctx.beginPath(); ctx.arc(ex + er * 0.25, ey, er * 0.52, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(ex + er * 0.2, ey, er * 0.64, 0, Math.PI * 2); ctx.fill();
     // mouth
     ctx.strokeStyle = INK;
     ctx.lineWidth = Math.max(2.5, len * 0.012);
@@ -243,7 +254,7 @@ export function drawSplash(ctx, x, y, scale = 1, t = 0) {
     ctx.quadraticCurveTo(i * 19, -hgt * 0.35, i * 19 - 8, 4);
     ctx.fill(); ctx.stroke();
   }
-  for (const [dx, dy, dr] of [[-72, -16, 7], [-46, -34, 6], [52, -38, 6], [78, -14, 7], [0, -52, 5]]) {
+  for (const [dx, dy, dr] of [[-84, -14, 7], [-54, -34, 6], [60, -36, 6], [90, -12, 7], [0, -50, 5.5], [-24, -44, 5], [30, -46, 5]]) {
     ctx.beginPath(); ctx.arc(dx, dy, dr, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   }
   ctx.restore();

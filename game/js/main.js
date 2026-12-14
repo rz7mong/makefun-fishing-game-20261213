@@ -215,8 +215,8 @@ function drawScene() {
     if (stage.jump) {
       const j = stage.jump;
       const mouth = drawFishBySpecies(ctx, byId(j.id), j.x, j.y, j.len, j.dir, { angle: j.angle });
-      drawSplash(ctx, j.x + 130, SURFACE_Y + 8, 1.25, state.time);
-      drawSplash(ctx, j.x - 150, SURFACE_Y + 10, 0.8, state.time + 2);
+      drawSplash(ctx, j.x + 140, SURFACE_Y + 8, 1.35, state.time);
+      drawSplash(ctx, j.x - 70, SURFACE_Y + 10, 1.0, state.time + 2);
       lineTarget = mouth;
     } else if (state.jumpT >= 0) {
       const jt = state.jumpT;

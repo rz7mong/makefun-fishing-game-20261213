@@ -132,7 +132,7 @@ export function drawWaterAndSky(ctx, state) {
   ctx.fillRect(0, 0, RAIL_X, SURFACE_Y);
   // sun travels the arc of the day
   const sunT = (state.minutes - 360) / 840;
-  const sunX = 180 + sunT * 780;
+  const sunX = 180 + sunT * 780 + Math.sin(sunT * Math.PI) * 165;  // midday sun clears the rod tip
   const sunY = 288 - Math.sin(sunT * Math.PI) * 138;
   ctx.fillStyle = pal.sun;
   ctx.strokeStyle = INK;
@@ -176,6 +176,13 @@ export function drawWaterAndSky(ctx, state) {
     ctx.fillStyle = bandCols[i];
     ctx.fillRect(z.x0, SURFACE_Y, Math.min(z.x1, RAIL_X) - z.x0, H - SURFACE_Y);
   });
+  // horizontal depth strata so the mid-water is graded, not flat teal
+  for (const [y0, y1, col] of [[SURFACE_Y + 58, SURFACE_Y + 118, 'rgba(255,255,255,0.07)'],
+      [SURFACE_Y + 178, SURFACE_Y + 252, 'rgba(10,52,92,0.10)'],
+      [SURFACE_Y + 252, H, 'rgba(8,40,78,0.14)']]) {
+    ctx.fillStyle = col;
+    ctx.fillRect(0, y0, RAIL_X, y1 - y0);
+  }
   // spot scenery under the surface
   if (state.spot === 'sandbar') {
     ctx.fillStyle = '#f4e3b2';
@@ -211,10 +218,15 @@ export function drawWaterAndSky(ctx, state) {
     ctx.lineTo(RAIL_X, H);
     ctx.closePath(); ctx.fill();
     // background fish + bubbles fill the mid-water
-    ambientFish(ctx, 472, 498, 124, 1, 'rgba(13,74,99,0.40)');
-    ambientFish(ctx, 566, 554, 88, 1, 'rgba(13,74,99,0.30)');
-    ambientFish(ctx, 992, 522, 100, -1, 'rgba(13,74,99,0.34)');
-    ambientFish(ctx, 1062, 458, 70, -1, 'rgba(13,74,99,0.26)');
+    ambientFish(ctx, 472, 498, 124, 1, 'rgba(13,74,99,0.46)');
+    ambientFish(ctx, 566, 554, 88, 1, 'rgba(13,74,99,0.36)');
+    ambientFish(ctx, 992, 522, 100, -1, 'rgba(13,74,99,0.40)');
+    ambientFish(ctx, 1062, 458, 70, -1, 'rgba(13,74,99,0.32)');
+    // a small school crossing the mid-frame, silhouettes only
+    for (const [sx, sy, sl] of [[688, 472, 66], [752, 500, 54], [706, 526, 48],
+        [812, 462, 58], [858, 502, 44], [640, 512, 42]]) {
+      ambientFish(ctx, sx, sy, sl, 1, 'rgba(11,64,92,0.42)');
+    }
     ctx.strokeStyle = 'rgba(255,255,255,0.55)';
     ctx.lineWidth = 2.5;
     for (const [bx, by, br] of [[648, 470, 7], [662, 512, 5], [640, 548, 6],
@@ -293,17 +305,19 @@ export function drawWaterAndSky(ctx, state) {
   ctx.font = '900 17px "Trebuchet MS", Verdana, sans-serif';
   ctx.textAlign = 'center';
   for (const z of Object.values(ZONES)) {
-    const cx = (z.x0 + Math.min(z.x1, RAIL_X)) / 2;
+    // DEEP sits left of its zone centre so a jumping fish's tail and the
+    // splash never clip the label.
+    const cx = (z.x0 + Math.min(z.x1, RAIL_X)) / 2 - (z.name === 'DEEP' ? 42 : 0);
     const label = z.name;
     const wpx = ctx.measureText(label).width + 22;
     ctx.fillStyle = 'rgba(253,243,216,0.88)';
     ctx.strokeStyle = INK;
     ctx.lineWidth = 2.5;
     ctx.beginPath();
-    ctx.roundRect(cx - wpx / 2, SURFACE_Y + 34, wpx, 27, 13);
+    ctx.roundRect(cx - wpx / 2, SURFACE_Y + 36, wpx, 27, 13);
     ctx.fill(); ctx.stroke();
     ctx.fillStyle = INK;
-    ctx.fillText(label, cx, SURFACE_Y + 54);
+    ctx.fillText(label, cx, SURFACE_Y + 56);
   }
 }
 
@@ -355,7 +369,7 @@ export function drawDock(ctx, state) {
   ctx.lineWidth = 3.5;
   ctx.beginPath(); ctx.roundRect(16, 452, 218, 60, 10); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#fdf3d8';
-  ctx.font = '900 23px "Trebuchet MS", Verdana, sans-serif';
+  ctx.font = '900 20px "Trebuchet MS", Verdana, sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText('SUNSPILL LAGOON', 125, 490);
 }

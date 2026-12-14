@@ -63,7 +63,7 @@ export function stageShot(state, n) {
     state.fishMode = 'run';
     // Fish sits right and flatter so the taut line runs a long diagonal
     // clear of the bill and the sun instead of merging with both.
-    state.stage = { jump: { id: 'sailfish', x: 835, y: 312, len: 425, dir: -1, angle: 0.38 } };
+    state.stage = { jump: { id: 'sailfish', x: 845, y: 300, len: 425, dir: -1, angle: 0.32 } };
   } else if (n === 2) {
     // Dusk bite at the Deep Drop, closer framing, giant shadow below.
     state.minutes = 1120;                   // 18:40

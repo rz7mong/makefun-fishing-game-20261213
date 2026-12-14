@@ -30,7 +30,7 @@ export function drawAngler(ctx, state, opts = {}) {
   const feetX = opts.x ?? 196;
   const feetY = opts.y ?? 340;
   const pose = opts.pose || state.phase;
-  const lean = opts.lean ?? (pose === 'reeling' ? -0.17 - state.tension * 0.1 : pose === 'charging' ? -0.08 : 0.03);
+  const lean = opts.lean ?? (pose === 'reeling' ? -0.19 - state.tension * 0.1 : pose === 'charging' ? -0.08 : 0.03);
   ctx.save();
   ctx.translate(feetX, feetY);
   ctx.scale(scale, scale);
@@ -44,15 +44,16 @@ export function drawAngler(ctx, state, opts = {}) {
   ctx.lineWidth = 4;
   const brace = pose === 'reeling' ? 16 : 4;
   for (const [hipX, footX] of [[-14, -34 - brace], [16, 40 + brace]]) {
+    const footY = (-8 - footX * Math.sin(lean)) / Math.cos(lean);  // planted despite lean
     ctx.beginPath();
     ctx.moveTo(hipX - 13, -104);
-    ctx.lineTo(footX - 11, -8);
-    ctx.lineTo(footX + 15, -8);
+    ctx.lineTo(footX - 11, footY);
+    ctx.lineTo(footX + 15, footY);
     ctx.lineTo(hipX + 14, -104);
     ctx.closePath(); ctx.fill(); ctx.stroke();
     // sandal
     ctx.fillStyle = '#7a5230';
-    ctx.beginPath(); ctx.roundRect(footX - 13, -11, 34, 11, 5); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(footX - 13, footY - 3, 34, 11, 5); ctx.fill(); ctx.stroke();
     ctx.fillStyle = skin;
   }
   ctx.fillStyle = '#1d7fb8';           // shorts
@@ -161,24 +162,27 @@ export function drawAngler(ctx, state, opts = {}) {
   ctx.strokeStyle = INK;
   ctx.lineWidth = 3.5;
   ctx.beginPath(); ctx.arc(grip.x + 8 * scale, grip.y - 4 * scale, 11 * scale, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  // back hand wrapped on the butt beside the reel: two hands on the rod
+  ctx.beginPath(); ctx.arc(grip.x - 27 * scale, grip.y + 19 * scale, 10 * scale, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   ctx.restore();
   return tip;
 }
 
-// The line itself: thick white core, navy outline, colour = tension.
-// Slack line sags; a loaded line is a straight diagonal that shivers in red.
+// The line itself: slim pale core inside a navy outline, readable at
+// thumbnail size without reading as a beam. Tension is told by the bar
+// and by the line going straight (slack sags, loaded shivers).
 export function drawTautLine(ctx, x1, y1, x2, y2, tension, time = 0) {
   const sag = Math.max(0, 1 - tension * 1.6) * 46;
   const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 + sag;
   const shiver = tension > 0.78 ? Math.sin(time * 70) * 2.2 : 0;
-  const core = tension < 0.5 ? '#ffffff' : tension < 0.78 ? '#ffd93c' : '#ff4757';
+  const core = tension > 0.78 ? '#ffe1e1' : '#ffffff';
   ctx.save();
   ctx.lineCap = 'round';
   ctx.strokeStyle = INK;
-  ctx.lineWidth = 12.5;
+  ctx.lineWidth = 7;
   ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo(mx + shiver, my, x2, y2); ctx.stroke();
   ctx.strokeStyle = core;
-  ctx.lineWidth = 7.5;
+  ctx.lineWidth = 3.4;
   ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo(mx + shiver, my, x2, y2); ctx.stroke();
   ctx.restore();
 }
